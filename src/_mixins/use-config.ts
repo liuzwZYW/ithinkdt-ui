@@ -7,29 +7,24 @@ import type {
 import { computed, inject, shallowRef } from 'vue'
 import { configProviderInjectionKey } from '../config-provider/src/context'
 
-type UseConfigProps = Readonly<{
-  bordered?: boolean
-  [key: string]: unknown
-}>
-
 export const defaultClsPrefix = 'n'
 
 export default function useConfig(
-  props: UseConfigProps = {},
+  props: object = {},
   options: {
     defaultBordered?: boolean
   } = {
     defaultBordered: true
   }
 ): {
-    inlineThemeDisabled: boolean | undefined
-    mergedRtlRef: Ref<RtlEnabledState | undefined> | undefined
-    mergedBorderedRef: ComputedRef<boolean>
-    mergedClsPrefixRef: Ref<string>
-    mergedBreakpointsRef: Ref<Breakpoints> | undefined
-    mergedComponentPropsRef: Ref<GlobalComponentConfig | undefined> | undefined
-    namespaceRef: ComputedRef<string | undefined>
-  } {
+  inlineThemeDisabled: boolean | undefined
+  mergedRtlRef: Ref<RtlEnabledState | undefined> | undefined
+  mergedBorderedRef: ComputedRef<boolean>
+  mergedClsPrefixRef: Ref<string>
+  mergedBreakpointsRef: Ref<Breakpoints> | undefined
+  mergedComponentPropsRef: Ref<GlobalComponentConfig | undefined> | undefined
+  namespaceRef: ComputedRef<string | undefined>
+} {
   const NConfigProvider = inject(configProviderInjectionKey, null)
   return {
     // NConfigProvider,
@@ -38,9 +33,8 @@ export default function useConfig(
     mergedComponentPropsRef: NConfigProvider?.mergedComponentPropsRef,
     mergedBreakpointsRef: NConfigProvider?.mergedBreakpointsRef,
     mergedBorderedRef: computed(() => {
-      const { bordered } = props
-      if (bordered !== undefined)
-        return bordered
+      if ('bordered' in props && props.bordered !== undefined)
+        return !!props.bordered
       return (
         NConfigProvider?.mergedBorderedRef.value
         ?? options.defaultBordered

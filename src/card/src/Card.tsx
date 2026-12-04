@@ -1,5 +1,9 @@
 import type {
   CSSProperties,
+  ExtractDefaultPropTypes,
+  ExtractPropTypes,
+  ExtractPublicPropTypes as ExtractVuePropTypes,
+  HTMLAttributes,
   PropType,
   Ref,
   SlotsType,
@@ -11,7 +15,7 @@ import type { ExtractPublicPropTypes, MaybeArray } from '../../_utils'
 import type { CardTheme, CardThemeOverrides } from '../styles'
 import type { CardSize } from './public-types'
 import { getPadding } from 'seemly'
-import { computed, defineComponent, h } from 'vue'
+import { computed, defineComponent, h, unref, useSlots } from 'vue'
 import { NBaseClose, NScrollbar } from '../../_internal'
 import { useConfig, useTheme, useThemeClass } from '../../_mixins'
 import { useRtl } from '../../_mixins/use-rtl'
@@ -70,8 +74,8 @@ export const cardProps = {
   ...cardBaseProps
 }
 
-export type CardProps = ExtractPublicPropTypes<typeof cardProps>
-
+type TypeofCardProps = typeof cardProps
+export type CardProps = ExtractPublicPropTypes<TypeofCardProps>
 export interface CardSlots {
   default?: () => VNode[]
   cover?: () => VNode[]
@@ -81,11 +85,14 @@ export interface CardSlots {
   action?: () => VNode[]
 }
 
-export default defineComponent({
-  name: 'Card',
-  props: cardProps,
-  slots: Object as SlotsType<CardSlots>,
-  setup(props) {
+export default defineComponent(
+  (
+    props_: ExtractVuePropTypes<TypeofCardProps>
+      & Partial<Omit<HTMLAttributes, keyof TypeofCardProps>>
+  ) => {
+    const props = props_ as ExtractPropTypes<TypeofCardProps>
+      & ExtractDefaultPropTypes<TypeofCardProps>
+
     const handleCloseClick = (): void => {
       const { onClose } = props
       if (onClose) {
@@ -193,182 +200,176 @@ export default defineComponent({
           props
         )
       : undefined
-    return {
-      rtlEnabled: rtlEnabledRef,
-      mergedClsPrefix: mergedClsPrefixRef,
-      mergedTheme: themeRef,
-      handleCloseClick,
-      cssVars: inlineThemeDisabled
+    const $slots = useSlots() as CardSlots
+    return () => {
+      themeClassHandle?.onRender?.()
+      const { segmented, bordered, hoverable, embedded, tag: Component } = props
+      const mergedClsPrefix = mergedClsPrefixRef.value
+      const rtlEnabled = unref(rtlEnabledRef)
+      const cssVars = inlineThemeDisabled
         ? undefined
-        : (cssVarsRef as Ref<CSSProperties>),
-      themeClass: themeClassHandle?.themeClass,
-      onRender: themeClassHandle?.onRender
-    }
-  },
-  render() {
-    const {
-      segmented,
-      bordered,
-      hoverable,
-      mergedClsPrefix,
-      rtlEnabled,
-      onRender,
-      embedded,
-      tag: Component,
-      $slots
-    } = this
-    onRender?.()
-    return (
-      <Component
-        class={[
-          `${mergedClsPrefix}-card`,
-          this.themeClass,
-          embedded && `${mergedClsPrefix}-card--embedded`,
-          {
-            [`${mergedClsPrefix}-card--rtl`]: rtlEnabled,
-            [`${mergedClsPrefix}-card--content-scrollable`]:
-              this.contentScrollable,
-            [`${mergedClsPrefix}-card--content${
-              typeof segmented !== 'boolean' && segmented.content === 'soft'
-                ? '-soft'
-                : ''
-            }-segmented`]:
-              segmented === true || (segmented !== false && segmented.content),
-            [`${mergedClsPrefix}-card--footer${
-              typeof segmented !== 'boolean' && segmented.footer === 'soft'
-                ? '-soft'
-                : ''
-            }-segmented`]:
-              segmented === true || (segmented !== false && segmented.footer),
-            [`${mergedClsPrefix}-card--action-segmented`]:
-              segmented === true || (segmented !== false && segmented.action),
-            [`${mergedClsPrefix}-card--bordered`]: bordered,
-            [`${mergedClsPrefix}-card--hoverable`]: hoverable
-          }
-        ]}
-        style={this.cssVars as CSSProperties}
-        role={this.role}
-      >
-        {resolveWrappedSlot($slots.cover, (children) => {
-          const mergedChildren = this.cover
-            ? ensureValidVNode([this.cover()])
-            : children
-          return (
-            mergedChildren && (
-              <div class={`${mergedClsPrefix}-card-cover`} role="none">
-                {mergedChildren}
-              </div>
-            )
-          )
-        })}
-        {resolveWrappedSlot($slots.header, (children) => {
-          const { title } = this
-          const mergedChildren = title
-            ? ensureValidVNode(
-                typeof title === 'function' ? [title()] : [title]
+        : (cssVarsRef as Ref<CSSProperties>).value
+      return (
+        <Component
+          class={[
+            `${mergedClsPrefixRef.value}-card`,
+            themeClassHandle?.themeClass?.value,
+            embedded && `${mergedClsPrefix}-card--embedded`,
+            {
+              [`${mergedClsPrefix}-card--rtl`]: rtlEnabled,
+              [`${mergedClsPrefix}-card--content-scrollable`]:
+                props.contentScrollable,
+              [`${mergedClsPrefix}-card--content${
+                typeof segmented !== 'boolean' && segmented.content === 'soft'
+                  ? '-soft'
+                  : ''
+              }-segmented`]:
+                segmented === true
+                || (segmented !== false && segmented.content),
+              [`${mergedClsPrefix}-card--footer${
+                typeof segmented !== 'boolean' && segmented.footer === 'soft'
+                  ? '-soft'
+                  : ''
+              }-segmented`]:
+                segmented === true || (segmented !== false && segmented.footer),
+              [`${mergedClsPrefix}-card--action-segmented`]:
+                segmented === true || (segmented !== false && segmented.action),
+              [`${mergedClsPrefix}-card--bordered`]: bordered,
+              [`${mergedClsPrefix}-card--hoverable`]: hoverable
+            }
+          ]}
+          style={cssVars as CSSProperties}
+          role={props.role}
+        >
+          {resolveWrappedSlot($slots.cover, (children) => {
+            const mergedChildren = props.cover
+              ? ensureValidVNode([props.cover()])
+              : children
+            return (
+              mergedChildren && (
+                <div class={`${mergedClsPrefix}-card-cover`} role="none">
+                  {mergedChildren}
+                </div>
               )
-            : children
-          return mergedChildren || this.closable ? (
-            <div
-              class={[`${mergedClsPrefix}-card-header`, this.headerClass]}
-              style={this.headerStyle}
-              role="heading"
-            >
+            )
+          })}
+          {resolveWrappedSlot($slots.header, (children) => {
+            const { title } = props
+            const mergedChildren = title
+              ? ensureValidVNode(
+                  typeof title === 'function' ? [title()] : [title]
+                )
+              : children
+            return mergedChildren || props.closable ? (
               <div
-                class={`${mergedClsPrefix}-card-header__main`}
+                class={[`${mergedClsPrefix}-card-header`, props.headerClass]}
+                style={props.headerStyle}
                 role="heading"
               >
-                {mergedChildren}
-              </div>
-              {resolveWrappedSlot($slots['header-extra'], (children) => {
-                const mergedChildren = this.headerExtra
-                  ? ensureValidVNode([this.headerExtra()])
-                  : children
-                return (
-                  mergedChildren && (
-                    <div
-                      class={[
-                        `${mergedClsPrefix}-card-header__extra`,
-                        this.headerExtraClass
-                      ]}
-                      style={this.headerExtraStyle}
-                    >
-                      {mergedChildren}
-                    </div>
+                <div
+                  class={`${mergedClsPrefix}-card-header__main`}
+                  role="heading"
+                >
+                  {mergedChildren}
+                </div>
+                {resolveWrappedSlot($slots['header-extra'], (children) => {
+                  const mergedChildren = props.headerExtra
+                    ? ensureValidVNode([props.headerExtra()])
+                    : children
+                  return (
+                    mergedChildren && (
+                      <div
+                        class={[
+                          `${mergedClsPrefix}-card-header__extra`,
+                          props.headerExtraClass
+                        ]}
+                        style={props.headerExtraStyle}
+                      >
+                        {mergedChildren}
+                      </div>
+                    )
                   )
+                })}
+                {props.closable && (
+                  <NBaseClose
+                    clsPrefix={mergedClsPrefix}
+                    class={`${mergedClsPrefix}-card-header__close`}
+                    onClick={handleCloseClick}
+                    focusable={props.closeFocusable}
+                    absolute
+                  />
+                )}
+              </div>
+            ) : null
+          })}
+          {resolveWrappedSlot($slots.default, (children) => {
+            const { content } = props
+            const mergedChildren = content
+              ? ensureValidVNode(
+                  typeof content === 'function' ? [content()] : [content]
                 )
-              })}
-              {this.closable && (
-                <NBaseClose
-                  clsPrefix={mergedClsPrefix}
-                  class={`${mergedClsPrefix}-card-header__close`}
-                  onClick={this.handleCloseClick}
-                  focusable={this.closeFocusable}
-                  absolute
-                />
-              )}
-            </div>
-          ) : null
-        })}
-        {resolveWrappedSlot($slots.default, (children) => {
-          const { content } = this
-          const mergedChildren = content
-            ? ensureValidVNode(
-                typeof content === 'function' ? [content()] : [content]
+              : children
+            return mergedChildren ? (
+              props.contentScrollable ? (
+                <NScrollbar
+                  class={`${mergedClsPrefix}-card__content-scrollbar`}
+                  contentClass={[
+                    `${mergedClsPrefix}-card-content`,
+                    props.contentClass
+                  ]}
+                  contentStyle={props.contentStyle}
+                >
+                  {{ default: () => mergedChildren }}
+                </NScrollbar>
+              ) : (
+                <div
+                  class={[
+                    `${mergedClsPrefix}-card-content`,
+                    props.contentClass
+                  ]}
+                  style={props.contentStyle}
+                  role="none"
+                >
+                  {mergedChildren}
+                </div>
               )
-            : children
-          return mergedChildren ? (
-            this.contentScrollable ? (
-              <NScrollbar
-                class={`${mergedClsPrefix}-card__content-scrollbar`}
-                contentClass={[
-                  `${mergedClsPrefix}-card-content`,
-                  this.contentClass
-                ]}
-                contentStyle={this.contentStyle}
-              >
-                {{ default: () => mergedChildren }}
-              </NScrollbar>
-            ) : (
-              <div
-                class={[`${mergedClsPrefix}-card-content`, this.contentClass]}
-                style={this.contentStyle}
-                role="none"
-              >
-                {mergedChildren}
-              </div>
+            ) : null
+          })}
+          {resolveWrappedSlot($slots.footer, (children) => {
+            const mergedChildren = props.footer
+              ? ensureValidVNode([props.footer()])
+              : children
+            return (
+              mergedChildren && (
+                <div
+                  class={[`${mergedClsPrefix}-card__footer`, props.footerClass]}
+                  style={props.footerStyle}
+                  role="none"
+                >
+                  {mergedChildren}
+                </div>
+              )
             )
-          ) : null
-        })}
-        {resolveWrappedSlot($slots.footer, (children) => {
-          const mergedChildren = this.footer
-            ? ensureValidVNode([this.footer()])
-            : children
-          return (
-            mergedChildren && (
-              <div
-                class={[`${mergedClsPrefix}-card__footer`, this.footerClass]}
-                style={this.footerStyle}
-                role="none"
-              >
-                {mergedChildren}
-              </div>
+          })}
+          {resolveWrappedSlot($slots.action, (children) => {
+            const mergedChildren = props.action
+              ? ensureValidVNode([props.action()])
+              : children
+            return (
+              mergedChildren && (
+                <div class={`${mergedClsPrefix}-card__action`} role="none">
+                  {mergedChildren}
+                </div>
+              )
             )
-          )
-        })}
-        {resolveWrappedSlot($slots.action, (children) => {
-          const mergedChildren = this.action
-            ? ensureValidVNode([this.action()])
-            : children
-          return (
-            mergedChildren && (
-              <div class={`${mergedClsPrefix}-card__action`} role="none">
-                {mergedChildren}
-              </div>
-            )
-          )
-        })}
-      </Component>
-    )
+          })}
+        </Component>
+      )
+    }
+  },
+  {
+    name: 'Card',
+    props: cardProps,
+    slots: Object as SlotsType<CardSlots>
   }
-})
+)
