@@ -6,7 +6,7 @@
   "description": "Forked from Naive UI. A Vue 3 Component Library. Fairly Complete, Theme Customizable, Uses TypeScript, Fast",
   "author": "liuzw2579",
   "license": "MIT",
-  "homepage": "https://www.naiveui.com",
+  "homepage": "https://ithinkdt-ui.vercel.app",
   "repository": {
     "type": "git",
     "url": "https://github.com/liuzw2579/ithinkdt-ui/tree/ithinkdt"

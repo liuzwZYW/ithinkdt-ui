@@ -307,7 +307,7 @@ export function genWebTypes(): void {
       props,
       slots,
       description,
-      docUrl: `https://www.naiveui.com/en-US/os-theme/components/${componentPath}`
+      docUrl: `https://ithinkdt-ui.vercel.app/en-US/os-theme/components/${componentPath}`
     }
 
     function extractComponentDescription(): string | undefined {

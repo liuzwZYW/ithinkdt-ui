@@ -9,7 +9,7 @@
 
 ## 文档
 
-[www.naiveui.com](http://www.naiveui.com)
+[ithinkdt-ui.vercel.app](https://ithinkdt-ui.vercel.app)
 
 ## 社区
 
