@@ -1,19 +1,29 @@
-import type { CSSProperties, PropType, Ref, VNodeChild } from 'vue'
+import type {
+  ComponentObjectPropsOptions,
+  CSSProperties,
+  ExtractDefaultPropTypes,
+  ExtractPropTypes,
+  ExtractPublicPropTypes as ExtractVuePropTypes,
+  HTMLAttributes,
+  PropType,
+  Ref,
+  VNodeChild
+} from 'vue'
 import type { ThemeProps } from '../../_mixins'
-import type { ExtractPublicPropTypes, MaybeArray } from '../../_utils'
+import type { MaybeArray } from '../../_utils'
 import type { TransferTheme, TransferThemeOverrides } from '../styles'
 import type {
   Filter,
   OnUpdateValue,
   Option,
   OptionValue,
+  TransferBaseProps,
   TransferRenderSourceLabel,
   TransferRenderSourceList,
   TransferRenderTargetLabel
 } from './interface'
 import type { TransferSize } from './public-types'
 import { depx } from 'seemly'
-import { useIsMounted } from 'vooks'
 import { computed, defineComponent, h, provide, toRef, watchEffect } from 'vue'
 import { NScrollbar } from '../../_internal'
 import { useConfig, useFormItem, useTheme } from '../../_mixins'
@@ -79,12 +89,20 @@ export const transferProps = {
   onChange: [Function, Array] as PropType<MaybeArray<OnUpdateValue>>
 } as const
 
-export type TransferProps = ExtractPublicPropTypes<typeof transferProps>
+export type TransferProps<Value extends OptionValue = OptionValue>
+  = TransferBaseProps<Value>
+    & ExtractVuePropTypes<ThemeProps<TransferTheme, TransferThemeOverrides>>
 
-export default defineComponent({
-  name: 'Transfer',
-  props: transferProps,
-  setup(props) {
+type TypeofTransferProps = typeof transferProps
+
+export default defineComponent(
+  <Value extends OptionValue>(
+    props_: TransferProps<Value>
+      & Partial<Omit<HTMLAttributes, keyof TransferBaseProps>>
+  ) => {
+    const props = props_ as unknown as ExtractPropTypes<TypeofTransferProps>
+      & ExtractDefaultPropTypes<TypeofTransferProps>
+
     if (__DEV__) {
       watchEffect(() => {
         if (props.onChange !== undefined) {
@@ -211,197 +229,187 @@ export default defineComponent({
       renderTargetLabelRef: toRef(props, 'renderTargetLabel'),
       showSelectedRef: toRef(props, 'showSelected')
     })
-    return {
-      mergedClsPrefix: mergedClsPrefixRef,
-      mergedDisabled: mergedDisabledRef,
-      itemSize: itemSizeRef,
-      isMounted: useIsMounted(),
-      mergedTheme: themeRef,
-      filteredSrcOpts: filteredSrcOptionsRef,
-      filteredTgtOpts: filteredTgtOptionsRef,
-      srcPattern: srcPatternRef,
-      tgtPattern: tgtPatternRef,
-      mergedSize: mergedSizeRef,
-      mergedSrcFilterable: mergedSrcFilterableRef,
-      handleSrcFilterUpdateValue,
-      handleTgtFilterUpdateValue,
-      handleSourceCheckAll,
-      handleSourceUncheckAll,
-      handleTargetClearAll,
-      handleItemCheck,
-      handleChecked,
-      cssVars: computed(() => {
-        const { value: size } = mergedSizeRef
-        const {
-          common: { cubicBezierEaseInOut },
-          self: {
-            borderRadius,
-            borderColor,
-            listColor,
-            titleTextColor,
-            titleTextColorDisabled,
-            extraTextColor,
-            itemTextColor,
-            itemColorPending,
-            itemTextColorDisabled,
-            titleFontWeight,
-            closeColorHover,
-            closeColorPressed,
-            closeIconColor,
-            closeIconColorHover,
-            closeIconColorPressed,
-            closeIconSize,
-            closeSize,
-            dividerColor,
-            extraTextColorDisabled,
-            [createKey('extraFontSize', size)]: extraFontSize,
-            [createKey('fontSize', size)]: fontSize,
-            [createKey('titleFontSize', size)]: titleFontSize,
-            [createKey('itemHeight', size)]: itemHeight,
-            [createKey('headerHeight', size)]: headerHeight
-          }
-        } = themeRef.value
-        return {
-          '--n-bezier': cubicBezierEaseInOut,
-          '--n-border-color': borderColor,
-          '--n-border-radius': borderRadius,
-          '--n-extra-font-size': extraFontSize,
-          '--n-font-size': fontSize,
-          '--n-header-font-size': titleFontSize,
-          '--n-header-extra-text-color': extraTextColor,
-          '--n-header-extra-text-color-disabled': extraTextColorDisabled,
-          '--n-header-font-weight': titleFontWeight,
-          '--n-header-text-color': titleTextColor,
-          '--n-header-text-color-disabled': titleTextColorDisabled,
-          '--n-item-color-pending': itemColorPending,
-          '--n-item-height': itemHeight,
-          '--n-item-text-color': itemTextColor,
-          '--n-item-text-color-disabled': itemTextColorDisabled,
-          '--n-list-color': listColor,
-          '--n-header-height': headerHeight,
-          '--n-close-size': closeSize,
-          '--n-close-icon-size': closeIconSize,
-          '--n-close-color-hover': closeColorHover,
-          '--n-close-color-pressed': closeColorPressed,
-          '--n-close-icon-color': closeIconColor,
-          '--n-close-icon-color-hover': closeIconColorHover,
-          '--n-close-icon-color-pressed': closeIconColorPressed,
-          '--n-divider-color': dividerColor
+
+    const cssVars = computed(() => {
+      const { value: size } = mergedSizeRef
+      const {
+        common: { cubicBezierEaseInOut },
+        self: {
+          borderRadius,
+          borderColor,
+          listColor,
+          titleTextColor,
+          titleTextColorDisabled,
+          extraTextColor,
+          itemTextColor,
+          itemColorPending,
+          itemTextColorDisabled,
+          titleFontWeight,
+          closeColorHover,
+          closeColorPressed,
+          closeIconColor,
+          closeIconColorHover,
+          closeIconColorPressed,
+          closeIconSize,
+          closeSize,
+          dividerColor,
+          extraTextColorDisabled,
+          [createKey('extraFontSize', size)]: extraFontSize,
+          [createKey('fontSize', size)]: fontSize,
+          [createKey('titleFontSize', size)]: titleFontSize,
+          [createKey('itemHeight', size)]: itemHeight,
+          [createKey('headerHeight', size)]: headerHeight
         }
-      }) as Ref<CSSProperties>
+      } = themeRef.value
+      return {
+        '--n-bezier': cubicBezierEaseInOut,
+        '--n-border-color': borderColor,
+        '--n-border-radius': borderRadius,
+        '--n-extra-font-size': extraFontSize,
+        '--n-font-size': fontSize,
+        '--n-header-font-size': titleFontSize,
+        '--n-header-extra-text-color': extraTextColor,
+        '--n-header-extra-text-color-disabled': extraTextColorDisabled,
+        '--n-header-font-weight': titleFontWeight,
+        '--n-header-text-color': titleTextColor,
+        '--n-header-text-color-disabled': titleTextColorDisabled,
+        '--n-item-color-pending': itemColorPending,
+        '--n-item-height': itemHeight,
+        '--n-item-text-color': itemTextColor,
+        '--n-item-text-color-disabled': itemTextColorDisabled,
+        '--n-list-color': listColor,
+        '--n-header-height': headerHeight,
+        '--n-close-size': closeSize,
+        '--n-close-icon-size': closeIconSize,
+        '--n-close-color-hover': closeColorHover,
+        '--n-close-color-pressed': closeColorPressed,
+        '--n-close-icon-color': closeIconColor,
+        '--n-close-icon-color-hover': closeIconColorHover,
+        '--n-close-icon-color-pressed': closeIconColorPressed,
+        '--n-divider-color': dividerColor
+      }
+    }) as Ref<CSSProperties>
+
+    return () => {
+      const { renderSourceList, renderTargetList, targetFilterable } = props
+      const { value: mergedClsPrefix } = mergedClsPrefixRef
+      const { value: mergedDisabled } = mergedDisabledRef
+      const { value: mergedSize } = mergedSizeRef
+      const { value: itemSize } = itemSizeRef
+      const { value: srcPattern } = srcPatternRef
+      const { value: tgtPattern } = tgtPatternRef
+      const { value: filteredSrcOpts } = filteredSrcOptionsRef
+      const { value: filteredTgtOpts } = filteredTgtOptionsRef
+      const { value: mergedTheme } = themeRef
+      const { value: mergedSrcFilterable } = mergedSrcFilterableRef
+
+      return (
+        <div
+          class={[
+            `${mergedClsPrefix}-transfer`,
+            mergedDisabled && `${mergedClsPrefix}-transfer--disabled`
+          ]}
+          style={cssVars.value as CSSProperties}
+        >
+          <div
+            class={`${mergedClsPrefix}-transfer-list ${mergedClsPrefix}-transfer-list--source`}
+          >
+            <NTransferHeader
+              source
+              selectAllText={props.selectAllText}
+              clearText={props.clearText}
+              title={props.sourceTitle}
+              onCheckedAll={handleSourceCheckAll}
+              onClearAll={handleSourceUncheckAll}
+              size={mergedSize}
+            />
+            <div class={`${mergedClsPrefix}-transfer-list-body`}>
+              {mergedSrcFilterable ? (
+                <NTransferFilter
+                  onUpdateValue={handleSrcFilterUpdateValue}
+                  value={srcPattern}
+                  disabled={mergedDisabled}
+                  placeholder={props.sourceFilterPlaceholder}
+                />
+              ) : null}
+              <div class={`${mergedClsPrefix}-transfer-list-flex-container`}>
+                {renderSourceList ? (
+                  <NScrollbar
+                    theme={mergedTheme.peers.Scrollbar}
+                    themeOverrides={mergedTheme.peerOverrides.Scrollbar}
+                  >
+                    {{
+                      default: () =>
+                        renderSourceList({
+                          onCheck: handleChecked,
+                          checkedOptions: filteredTgtOpts,
+                          pattern: srcPattern
+                        })
+                    }}
+                  </NScrollbar>
+                ) : (
+                  <NTransferList
+                    source
+                    options={filteredSrcOpts}
+                    disabled={mergedDisabled}
+                    virtualScroll={props.virtualScroll}
+                    itemSize={itemSize}
+                  />
+                )}
+              </div>
+            </div>
+            <div class={`${mergedClsPrefix}-transfer-list__border`} />
+          </div>
+          <div
+            class={`${mergedClsPrefix}-transfer-list ${mergedClsPrefix}-transfer-list--target`}
+          >
+            <NTransferHeader
+              onClearAll={handleTargetClearAll}
+              size={mergedSize}
+              title={props.targetTitle}
+            />
+            <div class={`${mergedClsPrefix}-transfer-list-body`}>
+              {targetFilterable ? (
+                <NTransferFilter
+                  onUpdateValue={handleTgtFilterUpdateValue}
+                  value={tgtPattern}
+                  disabled={mergedDisabled}
+                  placeholder={props.sourceFilterPlaceholder}
+                />
+              ) : null}
+              <div class={`${mergedClsPrefix}-transfer-list-flex-container`}>
+                {renderTargetList ? (
+                  <NScrollbar
+                    theme={mergedTheme.peers.Scrollbar}
+                    themeOverrides={mergedTheme.peerOverrides.Scrollbar}
+                  >
+                    {{
+                      default: () =>
+                        renderTargetList({
+                          onCheck: handleChecked,
+                          checkedOptions: filteredTgtOpts,
+                          pattern: tgtPattern
+                        })
+                    }}
+                  </NScrollbar>
+                ) : (
+                  <NTransferList
+                    options={filteredTgtOpts}
+                    disabled={mergedDisabled}
+                    virtualScroll={props.virtualScroll}
+                    itemSize={itemSize}
+                  />
+                )}
+              </div>
+            </div>
+            <div class={`${mergedClsPrefix}-transfer-list__border`} />
+          </div>
+        </div>
+      )
     }
   },
-  render() {
-    const {
-      mergedClsPrefix,
-      renderSourceList,
-      renderTargetList,
-      mergedTheme,
-      mergedSrcFilterable,
-      targetFilterable
-    } = this
-    return (
-      <div
-        class={[
-          `${mergedClsPrefix}-transfer`,
-          this.mergedDisabled && `${mergedClsPrefix}-transfer--disabled`
-        ]}
-        style={this.cssVars as CSSProperties}
-      >
-        <div
-          class={`${mergedClsPrefix}-transfer-list ${mergedClsPrefix}-transfer-list--source`}
-        >
-          <NTransferHeader
-            source
-            selectAllText={this.selectAllText}
-            clearText={this.clearText}
-            title={this.sourceTitle}
-            onCheckedAll={this.handleSourceCheckAll}
-            onClearAll={this.handleSourceUncheckAll}
-            size={this.mergedSize}
-          />
-          <div class={`${mergedClsPrefix}-transfer-list-body`}>
-            {mergedSrcFilterable ? (
-              <NTransferFilter
-                onUpdateValue={this.handleSrcFilterUpdateValue}
-                value={this.srcPattern}
-                disabled={this.mergedDisabled}
-                placeholder={this.sourceFilterPlaceholder}
-              />
-            ) : null}
-            <div class={`${mergedClsPrefix}-transfer-list-flex-container`}>
-              {renderSourceList ? (
-                <NScrollbar
-                  theme={mergedTheme.peers.Scrollbar}
-                  themeOverrides={mergedTheme.peerOverrides.Scrollbar}
-                >
-                  {{
-                    default: () =>
-                      renderSourceList({
-                        onCheck: this.handleChecked,
-                        checkedOptions: this.filteredTgtOpts,
-                        pattern: this.srcPattern
-                      })
-                  }}
-                </NScrollbar>
-              ) : (
-                <NTransferList
-                  source
-                  options={this.filteredSrcOpts}
-                  disabled={this.mergedDisabled}
-                  virtualScroll={this.virtualScroll}
-                  itemSize={this.itemSize}
-                />
-              )}
-            </div>
-          </div>
-          <div class={`${mergedClsPrefix}-transfer-list__border`} />
-        </div>
-        <div
-          class={`${mergedClsPrefix}-transfer-list ${mergedClsPrefix}-transfer-list--target`}
-        >
-          <NTransferHeader
-            onClearAll={this.handleTargetClearAll}
-            size={this.mergedSize}
-            title={this.targetTitle}
-          />
-          <div class={`${mergedClsPrefix}-transfer-list-body`}>
-            {targetFilterable ? (
-              <NTransferFilter
-                onUpdateValue={this.handleTgtFilterUpdateValue}
-                value={this.tgtPattern}
-                disabled={this.mergedDisabled}
-                placeholder={this.sourceFilterPlaceholder}
-              />
-            ) : null}
-            <div class={`${mergedClsPrefix}-transfer-list-flex-container`}>
-              {renderTargetList ? (
-                <NScrollbar
-                  theme={mergedTheme.peers.Scrollbar}
-                  themeOverrides={mergedTheme.peerOverrides.Scrollbar}
-                >
-                  {{
-                    default: () =>
-                      renderTargetList({
-                        onCheck: this.handleChecked,
-                        checkedOptions: this.filteredTgtOpts,
-                        pattern: this.tgtPattern
-                      })
-                  }}
-                </NScrollbar>
-              ) : (
-                <NTransferList
-                  options={this.filteredTgtOpts}
-                  disabled={this.mergedDisabled}
-                  virtualScroll={this.virtualScroll}
-                  itemSize={this.itemSize}
-                />
-              )}
-            </div>
-          </div>
-          <div class={`${mergedClsPrefix}-transfer-list__border`} />
-        </div>
-      </div>
-    )
+  {
+    name: 'Transfer',
+    props: transferProps as ComponentObjectPropsOptions<never>
   }
-})
+)

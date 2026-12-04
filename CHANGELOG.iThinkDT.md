@@ -6,6 +6,8 @@
 
 `n-card` props 兼容 `HTMLAttributes`
 
+`n-transfer` 重构为泛型组件，且兼容 `HTMLAttributes`
+
 ### Features
 
 ## 1.12.0 [naive: 2.45.3] (2026-11-05)
