@@ -810,7 +810,7 @@ describe('n-form', () => {
     })
 
     it('should work with `on-blur` prop', async () => {
-      const onBlur = jest.fn()
+      const onBlur = vi.fn()
       const wrapper = mount(NFormBorder, {
         props: { onBlur }
       })
@@ -821,7 +821,7 @@ describe('n-form', () => {
     })
 
     it('should work with `on-focus` prop', async () => {
-      const onFocus = jest.fn()
+      const onFocus = vi.fn()
       const wrapper = mount(NFormBorder, {
         props: { onFocus }
       })
@@ -831,8 +831,8 @@ describe('n-form', () => {
     })
 
     it('should work with `blur` `focus` methods', async () => {
-      const onBlur = jest.fn()
-      const onFocus = jest.fn()
+      const onBlur = vi.fn()
+      const onFocus = vi.fn()
       const Mock = defineComponent({
         setup() {
           const formBorderInstRef = ref<FormBorderInst | null>(null)
