@@ -3,11 +3,7 @@
 </markdown>
 
 <script lang="ts" setup>
-import type {
-  DataTableBaseColumn,
-  DataTableColumns,
-  DataTableFilterState
-} from 'naive-ui'
+import type { DataTableBaseColumn, DataTableFilterState } from 'naive-ui'
 import { reactive } from 'vue'
 
 interface Row {
@@ -65,7 +61,7 @@ const addressColumn = reactive<DataTableBaseColumn<Row>>({
   }
 })
 
-const columns = reactive<DataTableColumns<Row>>([
+const columns = reactive([
   {
     title: 'Name',
     key: 'name',

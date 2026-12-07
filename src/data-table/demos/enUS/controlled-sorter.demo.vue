@@ -91,7 +91,7 @@ const columnsRef = ref<DataTableBaseColumn<RowData>[]>(columns)
 const pagination = { pageSize: 5 }
 
 function handleSorterChange(sorter: DataTableSortState) {
-  columnsRef.value.forEach((column: DataTableBaseColumn<RowData>) => {
+  columnsRef.value.forEach((column) => {
     /** column.sortOrder !== undefined means it is uncontrolled */
     if (column.sortOrder === undefined)
       return

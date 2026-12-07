@@ -75,7 +75,7 @@ const filterColumn = reactive<DataTableBaseColumn>({
   }
 })
 
-const cols = reactive<DataTableColumns>([
+const cols = reactive([
   {
     type: 'expand',
     renderExpand: () => {
@@ -97,7 +97,7 @@ const cols = reactive<DataTableColumns>([
     }
   },
   filterColumn
-])
+] as DataTableColumns)
 </script>
 
 <template>
