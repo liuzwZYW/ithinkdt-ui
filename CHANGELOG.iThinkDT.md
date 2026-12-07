@@ -2,6 +2,8 @@
 
 ## Next Version
 
+## 1.12.1 [naive: 2.45.3] (2026-12-07)
+
 ### Features
 
 `n-card` props 兼容 `HTMLAttributes`
