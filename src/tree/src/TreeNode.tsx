@@ -217,7 +217,7 @@ const TreeNode = defineComponent({
     function handleLineClick(e: PointerEvent): void {
       if (!blockLineRef.value)
         return
-      handleNodeClick(e)
+      handleNodeClick(e, false)
     }
 
     function handleCheck(checked: boolean): void {
