@@ -166,7 +166,7 @@ const TreeNode = defineComponent({
       }
     }
 
-    function handleNodeClick(e: PointerEvent): void {
+    function handleNodeClick(e: PointerEvent, triggerClick = true): void {
       if (happensIn(e, 'checkbox') || happensIn(e, 'switcher'))
         return
       if (!disabledRef.value) {
@@ -203,13 +203,15 @@ const TreeNode = defineComponent({
           _handleClick(e)
         }
       }
-      resolvedNodePropsRef.value?.onClick?.(e)
+      if (triggerClick) {
+        resolvedNodePropsRef.value?.onClick?.(e)
+      }
     }
 
     function handleContentClick(e: PointerEvent): void {
       if (blockLineRef.value)
         return
-      handleNodeClick(e)
+      handleNodeClick(e, false)
     }
 
     function handleLineClick(e: PointerEvent): void {
