@@ -2,6 +2,8 @@
 
 ## Next Version
 
+## 1.12.2 [naive: 2.45.3] (2026-12-09)
+
 ### Fixes
 
 `n-modal` 找回合并代码时丢失的内容，修复mask关闭问题
