@@ -2,6 +2,8 @@
 
 ## Next Version
 
+## 1.12.3 [naive: 2.45.3] (2026-12-09)
+
 ### Fixes
 
 `n-tree` 修复 `nodeProps.onClick` 的两次回调问题

@@ -1,8 +1,7 @@
 {
   "name": "ithinkdt-ui",
-  "version": "1.12.2",
+  "version": "1.12.3",
   "naiveVersion": "2.45.3",
-  "packageManager": "pnpm@11.10.0",
   "description": "Forked from Naive UI. A Vue 3 Component Library. Fairly Complete, Theme Customizable, Uses TypeScript, Fast",
   "author": "liuzw2579",
   "license": "MIT",
@@ -47,7 +46,7 @@
     "build:themes": "tsrs -b --force themes/tusimple/tsconfig.esm.json --fast && tsrs -b --force themes/tusimple/tsconfig.cjs.json --fast",
     "build:site": "bash ./scripts/pre-build-site/pre-build-site.sh && cross-env NODE_ENV=production NODE_OPTIONS=--max-old-space-size=4096 vite build && bash ./scripts/post-build-site/post-build-site.sh",
     "clean": "rimraf site lib es dist node_modules/ithinkdt-ui themes/tusimple/es themes/tusimple/lib",
-    "release:package": "pnpm run test && pnpm run build:package:vapor && pnpm publish --no-git-checks",
+    "release:package": "pnpm run test && pnpm run build:package:vapor && pnpm stage publish --no-git-checks",
     "release:changelog": "tsx scripts/release-changelog.ts",
     "lint": "pnpm run lint:code && pnpm run lint:type",
     "lint:type": "pnpm run lint:src-type && pnpm run lint:demo-type",
