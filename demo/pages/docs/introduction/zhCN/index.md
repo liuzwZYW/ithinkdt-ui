@@ -32,21 +32,6 @@ iThinkDT UI 全量使用 TypeScript 编写，和你的 TypeScript 项目无缝�
 
 顺便一提，...，没有顺便了。祝你使用愉快。
 
-## 社区
-
-- [Discord](https://discord.gg/Pqv7Mev5Dd)
-- 钉钉一群 33482509 (已满)
-- 钉钉二群 35886835 (已满)
-- 钉钉三群 32377370 (已满)
-- 钉钉四群 8165002788 (已满)
-- 钉钉五群 31205022250 (已满)
-- 钉钉六群 62720001971 (已满)
-- 钉钉七群 172000005810
-
-## 贡献
-
-请参考 [CONTRIBUTING.md](https://github.com/tusen-ai/naive-ui/blob/main/CONTRIBUTING.md)。
-
 ## 许可
 
 iThinkDT UI 使用 [MIT license](https://opensource.org/licenses/MIT) 许可证书。

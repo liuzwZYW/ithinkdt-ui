@@ -32,21 +32,6 @@ I try to make it not rather slow. At least select, tree, transfer, table and cas
 
 What's more, ..., no more. Just enjoy it.
 
-## Community
-
-- [Discord](https://discord.gg/Pqv7Mev5Dd)
-- 钉钉一群 33482509 (已满)
-- 钉钉二群 35886835 (已满)
-- 钉钉三群 32377370 (已满)
-- 钉钉四群 8165002788 (已满)
-- 钉钉五群 31205022250 (已满)
-- 钉钉六群 62720001971 (已满)
-- 钉钉七群 172000005810
-
-## Contributing
-
-Please see [CONTRIBUTING.md](https://github.com/tusen-ai/naive-ui/blob/main/CONTRIBUTING.md).
-
 ## License
 
 iThinkDT UI is licensed under the [MIT license](https://opensource.org/licenses/MIT).

@@ -33,7 +33,7 @@ async function releaseChangelogToDingTalk(): Promise<void> {
 
   const title = `变更日志 ${number.trim()}`
 
-  const text = `${changelog.trim()}\n\n完整信息见 https://github.com/tusen-ai/naive-ui/blob/main/CHANGELOG.zh-CN.md\n`
+  const text = `${changelog.trim()}\n\n完整信息见 https://github.com/liuzwZYW/ithinkdt-ui/blob/main/CHANGELOG.iThinkDT.md\n`
 
   await inquirer
     .prompt([

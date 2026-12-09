@@ -109,42 +109,6 @@ export default defineComponent({
         <n-button text tag="a" target="_blank" :href="repoUrl">
           GitHub
         </n-button>
-        <n-button
-          text
-          tag="a"
-          href="https://discord.gg/Pqv7Mev5Dd"
-          target="_blank"
-        >
-          Discord
-        </n-button>
-        <n-tooltip>
-          <template #trigger>
-            <n-button text>
-              {{ t('dingTalk') }}
-            </n-button>
-          </template>
-          {{ t('dingTalkGroupChat') }} 1
-          {{ t('memberLimitReached') }} 33482509<br>
-          {{ t('dingTalkGroupChat') }} 2
-          {{ t('memberLimitReached') }} 35886835<br>
-          {{ t('dingTalkGroupChat') }} 3
-          {{ t('memberLimitReached') }} 32377370<br>
-          {{ t('dingTalkGroupChat') }} 4
-          {{ t('memberLimitReached') }} 8165002788<br>
-          {{ t('dingTalkGroupChat') }} 5
-          {{ t('memberLimitReached') }} 31205022250<br>
-          {{ t('dingTalkGroupChat') }} 6
-          {{ t('memberLimitReached') }} 62720001971<br>
-          {{ t('dingTalkGroupChat') }} 7 172000005810
-        </n-tooltip>
-      </div>
-      <div class="footer-links-col footer-links-col--last">
-        <n-text depth="1" class="col-header">
-          {{ t('contact') }}
-        </n-text>
-        <n-button text tag="a" target="_blank" href="https://www.tusimple.com/">
-          {{ t('tusimple') }}
-        </n-button>
       </div>
     </div>
     <n-divider class="footer-divider" />
