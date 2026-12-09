@@ -2,6 +2,10 @@
 
 ## Next Version
 
+### Fixes
+
+`n-modal` 找回合并代码时丢失的内容，修复mask关闭问题
+
 ## 1.12.1 [naive: 2.45.3] (2026-12-07)
 
 ### Features
